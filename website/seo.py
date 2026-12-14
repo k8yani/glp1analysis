@@ -4,16 +4,10 @@ import html
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
 BASE = 'https://scienceinservice.com/'
-FAVICON = 'data:image/svg+xml,' + quote(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46">'
-    '<path fill="#00699b" d="M2 9Q14 7 23 15V43Q14 36 2 37Z"/>'
-    '<path fill="#008477" d="M46 9Q34 7 25 15V43Q34 36 46 37Z"/>'
-    '<circle fill="#163e67" cx="24" cy="6" r="5"/></svg>'
-)
+FAVICON = BASE + 'favicon.svg'
 AUTHOR = {
     '@type': 'Person',
     'name': 'Mohammad Kiyani',
@@ -130,6 +124,7 @@ def render(root):
         else:
             og_type = 'article' if name in ARTICLES or name in GUIDES else 'website'
             meta += (
+                f'<meta name="robots" content="max-image-preview:large">'
                 f'<meta property="og:site_name" content="Science in Service">'
                 f'<meta property="og:type" content="{og_type}">'
                 f'<meta property="og:title" content="{escaped_title}">'
