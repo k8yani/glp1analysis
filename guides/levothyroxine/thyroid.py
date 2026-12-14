@@ -48,7 +48,8 @@ def render():
     save('levothyroxine',head.replace('Research library |',title+' |')+'<main>'+body+'</main>'+tail.split('</main>')[1])
     for k in ['index','topics','research']:
         s=re.sub('<!--thyroid-->.*?<!--endthyroid-->','',read(k),flags=re.S)
-        block=f'<!--thyroid--><section class="wrap"><h2>Medicine guides</h2><h3><a href="levothyroxine.html">{title}</a></h3><p>{desc}</p></section><!--endthyroid-->'
+        cls=' class="wrap"' if k=='index' else ''
+        block=f'<!--thyroid--><section{cls}><h2>Medicine guides</h2><h3><a href="levothyroxine.html">{title}</a></h3><p>{desc}</p></section><!--endthyroid-->'
         assert '<!--pilots-->' in s
         save(k,s.replace('<!--pilots-->',block+'<!--pilots-->'))
     s=read('search')

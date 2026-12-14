@@ -8,12 +8,12 @@ def render(article,chapters,refs,ids,nav):
     form='<form role="search" action="search.html"><input type="search" name="q" aria-label="Search Science in Service" placeholder="Search topics, studies, and authors"><button>Search</button></form>'
     def head(key):
         menu=''.join('<a '+('aria-current="page" ' if name==key else '')+f'href="{name}.html">{title}</a>' for name,title in links.items())
-        return f'''<a class="skip" href="#content">Skip to content</a><div class="utility"><div class="wrap">Independent health research <a href="about.html#contact">Contact</a></div></div>
-        <div class="mast wrap"><a class="brand" href="index.html"><svg width="47" height="46" viewBox="0 0 48 46" aria-hidden="true"><path fill="#00699b" d="M2 9Q14 7 23 15V43Q14 36 2 37Z"/><path fill="#008477" d="M46 9Q34 7 25 15V43Q34 36 46 37Z"/><circle fill="#163e67" cx="24" cy="6" r="5"/></svg>Science in Service</a>{form if key not in ['index','search'] else ''}</div>
-        <div class="bar"><div class="wrap">{menu}</div></div><div id="content"></div>'''
-    foot=f'<div class="bottom"><div class="wrap"><strong>Science in Service</strong><div>Mohammad Kiyani · {contact}</div><a href="#">Back to top ↑</a></div></div>'
+        return f'''<a class="skip" href="#content">Skip to content</a><div role="banner"><div class="utility"><div class="wrap">Independent health research <a href="about.html#contact">Contact</a></div></div>
+        <div class="mast wrap"><a class="brand" href="index.html"><svg width="47" height="46" viewBox="0 0 48 46" aria-hidden="true"><path fill="#00699b" d="M2 9Q14 7 23 15V43Q14 36 2 37Z"/><path fill="#008477" d="M46 9Q34 7 25 15V43Q34 36 46 37Z"/><circle fill="#163e67" cx="24" cy="6" r="5"/></svg>Science in Service</a>{form if key not in ['index','search'] else ''}</div></div>
+        <div class="bar" role="navigation" aria-label="Primary"><div class="wrap">{menu}</div></div><div id="content"></div>'''
+    foot=f'<div class="bottom" role="contentinfo"><div class="wrap"><strong>Science in Service</strong><div>Mohammad Kiyani · {contact}</div><a href="#">Back to top ↑</a></div></div>'
     def write(key,title,body):
-        Path(key+'.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | Science in Service</title><link rel="stylesheet" href="site.css"><body>{head(key)}<main>{body}</main>{foot}</body></html>',encoding='utf8')
+        Path(key+'.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | Science in Service</title><link rel="stylesheet" href="site.css"></head><body>{head(key)}<main>{body}</main>{foot}</body></html>',encoding='utf8')
     Path('glp1.html').write_text(article.replace('@@header@@',head('research')+'<nav aria-label="In this study">'+nav+'<a href="#references">Sources</a></nav>').replace('@@footer@@',foot),encoding='utf8')
     def listing(url,title,desc):
         return f'<div class="entry"><h3><a href="{url}">{html.escape(title)}</a></h3><p>{html.escape(desc)}</p></div>'
