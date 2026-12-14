@@ -60,3 +60,7 @@ Output results.csv adds randomized denominators, unadjusted two-sided Fisher p o
 ## Public repository
 
 https://github.com/k8yani/scienceinservice
+
+## Commit style
+
+Use brief, specific messages for each logical change (for example, `Update guides` or `Refine analysis`).
