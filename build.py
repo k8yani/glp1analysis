@@ -74,7 +74,7 @@ def main():
         if not (DOCS/file).is_file():
             raise FileNotFoundError(f'{file} missing; run the full build or restore the published PDF.')
     # Deliberately include only published sources; local review drafts stay outside the archive.
-    sources = [ROOT/f for f in ('build.py','requirements.txt','README.md','.gitignore','docs/CNAME','docs/.nojekyll','docs/manuscript.pdf','docs/poster.pdf')]
+    sources = [ROOT/f for f in ('build.py','requirements.txt','README.md','.gitignore','docs/CNAME','docs/.nojekyll','docs/README.md','guides/README.md','research/README.md','docs/manuscript.pdf','docs/poster.pdf')]
     for directory in (GLP, COMMUNITY, ROOT/'website', ROOT/'guides/levothyroxine'):
         sources.extend(f for f in directory.iterdir() if f.suffix in ('.py','.txt','.csv','.html','.css','.md') and f.is_file())
     with zipfile.ZipFile(DOCS/'source.zip','w',zipfile.ZIP_DEFLATED) as archive:
