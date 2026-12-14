@@ -8,6 +8,19 @@ from xml.etree import ElementTree as ET
 
 BASE = 'https://scienceinservice.com/'
 FAVICON = BASE + 'favicon.svg'
+FAVICON_PNG = BASE + 'favicon.png'
+IMAGES = {
+    'glp1.html': 'og-glp1.png',
+    'ramadan.html': 'og-ramadan.png',
+    'ramadan-guide.html': 'og-ramadan.png',
+    'ramadan-poster.html': 'og-ramadan.png',
+    'ramadan-manuscript.html': 'og-ramadan.png',
+    'south-asian.html': 'og-south-asian.png',
+    'south-asian-guide.html': 'og-south-asian.png',
+    'south-asian-poster.html': 'og-south-asian.png',
+    'south-asian-manuscript.html': 'og-south-asian.png',
+    'levothyroxine.html': 'og-levothyroxine.png',
+}
 AUTHOR = {
     '@type': 'Person',
     'name': 'Mohammad Kiyani',
@@ -44,8 +57,9 @@ DUPLICATES = {'ramadan-manuscript.html': 'ramadan.html',
 def url(name):
     return BASE if name == 'index.html' else BASE + name
 
-def structured_data(name, title_text, desc, canonical):
+def structured_data(name, title_text, desc, canonical, image_url):
     """Build Schema.org JSON-LD metadata matched to the page role."""
+    image_obj = {'@type': 'ImageObject', 'url': image_url, 'width': 1200, 'height': 675}
     if name == 'index.html':
         return {
             '@context': 'https://schema.org',
@@ -53,6 +67,8 @@ def structured_data(name, title_text, desc, canonical):
             'name': 'Science in Service',
             'url': BASE,
             'description': desc,
+            'image': image_obj,
+            'primaryImageOfPage': image_obj,
             'author': AUTHOR,
             'potentialAction': {
                 '@type': 'SearchAction',
@@ -67,6 +83,7 @@ def structured_data(name, title_text, desc, canonical):
             'name': title_text,
             'url': canonical,
             'description': desc,
+            'primaryImageOfPage': image_obj,
             'mainEntity': AUTHOR,
         }
     if name in ARTICLES:
@@ -76,6 +93,7 @@ def structured_data(name, title_text, desc, canonical):
             'headline': title_text,
             'url': canonical,
             'description': desc,
+            'image': image_obj,
             'author': AUTHOR,
             'isAccessibleForFree': True,
             'dateModified': date.today().isoformat(),
@@ -87,11 +105,20 @@ def structured_data(name, title_text, desc, canonical):
             'name': title_text,
             'url': canonical,
             'description': desc,
+            'image': image_obj,
+            'primaryImageOfPage': image_obj,
             'author': AUTHOR,
             'isAccessibleForFree': True,
             'educationalUse': 'Patient and community health education',
         }
-    return None
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        'name': title_text,
+        'url': canonical,
+        'description': desc,
+        'primaryImageOfPage': image_obj,
+    }
 
 def render(root):
     root = Path(root)
@@ -116,6 +143,8 @@ def render(root):
         escaped_title = html.escape(clean_title, quote=True)
         meta = (
             f'<link rel="icon" type="image/svg+xml" href="{FAVICON}">'
+            f'<link rel="icon" type="image/png" sizes="192x192" href="{FAVICON_PNG}">'
+            f'<link rel="apple-touch-icon" href="{FAVICON_PNG}">'
             f'<meta name="description" content="{escaped_desc}">'
             f'<link rel="canonical" href="{canonical}">'
         )
@@ -123,6 +152,7 @@ def render(root):
             meta += '<meta name="robots" content="noindex">'
         else:
             og_type = 'article' if name in ARTICLES or name in GUIDES else 'website'
+            image_url = BASE + IMAGES.get(name, 'og-default.png')
             meta += (
                 f'<meta name="robots" content="max-image-preview:large">'
                 f'<meta property="og:site_name" content="Science in Service">'
@@ -130,11 +160,15 @@ def render(root):
                 f'<meta property="og:title" content="{escaped_title}">'
                 f'<meta property="og:description" content="{escaped_desc}">'
                 f'<meta property="og:url" content="{canonical}">'
-                f'<meta name="twitter:card" content="summary">'
+                f'<meta property="og:image" content="{image_url}">'
+                f'<meta property="og:image:width" content="1200">'
+                f'<meta property="og:image:height" content="675">'
+                f'<meta name="twitter:card" content="summary_large_image">'
                 f'<meta name="twitter:title" content="{escaped_title}">'
                 f'<meta name="twitter:description" content="{escaped_desc}">'
+                f'<meta name="twitter:image" content="{image_url}">'
             )
-            ld = structured_data(name, clean_title, desc, canonical)
+            ld = structured_data(name, clean_title, desc, canonical, image_url)
             if ld is not None:
                 payload = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
                 meta += f'<script type="application/ld+json">{payload}</script>'
