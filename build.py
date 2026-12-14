@@ -55,9 +55,11 @@ if __name__=='__main__':
     article()
     import community
     community.render()
+    import thyroid
+    thyroid.render()
     from figures import publish
     publish(chapters,refs,rows,citation)
-    files='community.py community_analysis.py community.csv analysis.py test_analysis.py build.py figures.py requirements.txt README.md report.txt sources.txt select.csv results.csv template.html library_site.py site.css'.split()
+    files='thyroid.py community.py community_analysis.py community.csv analysis.py test_analysis.py build.py figures.py requirements.txt README.md report.txt sources.txt select.csv results.csv template.html library_site.py site.css'.split()
     with zipfile.ZipFile('source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for f in files:
             archive.write(f)
