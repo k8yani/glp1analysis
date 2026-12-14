@@ -38,6 +38,9 @@ def render(root):
     for p in sorted(root.glob('*.html')):
         name = p.name
         s = p.read_text(encoding='utf8')
+        # Google ownership-verification files are plain text despite their HTML extension.
+        if name.startswith('google') and s.startswith('google-site-verification:'):
+            continue
         desc = DESCRIPTIONS.get(name)
         if desc is None:
             title = re.search(r'<title>(.*?)</title>', s, re.S)
