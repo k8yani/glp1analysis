@@ -1,14 +1,10 @@
 # Science in Service — GLP-1 medicines
 
-Independent working paper 001, version 1.0.0, 13 December 2026. AI-assisted, no external review. Editorial byline pending personal attribution. No institutional endorsement. See report.txt and sources.txt for context and primary citations.
+Independent working paper 001, version 1.1.0, 14 December 2026. AI-assisted, no external review. Author: Mohammad Kiyani. No institutional endorsement. See report.txt and sources.txt for context and primary citations.
 
 ## Preview and deployment
 
-Download [site.zip](https://github.com/k8yani/glp1analysis/raw/refs/heads/main/site.zip), extract all six files together and open index.html directly. This static page has inline CSS, JavaScript and data, no analytics or external runtime. For an existing site copy the contents of site.zip into a NEW glp1 directory under the site's public document root. Check for conflicts first. Leave the existing homepage, mail and DNS settings alone. Add this link to the homepage in your website editor:
-
-    <a href="/glp1/">GLP-1 medicines — Science in Service</a>
-
-Visit https://scienceinservice.com/glp1/ after upload. Test the menu and all five downloads. If your host uses a site builder without file upload, use an external static host for the site.zip contents and link to its published URL. Strict CSP hosts may require externalizing the inline style and script or using hashes.
+Extract site.zip together and open index.html. The library, search and article run offline. GitHub Pages serves the repository root. Preserve CNAME.
 
 ## Reproduce
 
@@ -20,7 +16,7 @@ Use a fresh environment with Python 3.14 (tested on Windows 3.14.6). From this d
     .venv/Scripts/python -m unittest -v
     .venv/Scripts/python build.py
 
-On Linux or macOS use .venv/bin/python. analysis.py needs only the standard library. build.py regenerates the website, PDFs, source.zip and results.csv. Packaging timestamps and PDF metadata may differ. Narrative numbers and poster prose were edited manually for this fixed release. Recheck them if input changes. Edit report.txt, sources.txt, template.html and figures.py before rebuilding. Zip index.html, manuscript.pdf, poster.pdf, select.csv, results.csv and source.zip for deployment.
+On Linux or macOS use .venv/bin/python. analysis.py needs only the standard library. build.py regenerates the website, PDFs, source.zip and results.csv. Packaging timestamps and PDF metadata may differ. Narrative numbers and poster prose were edited manually for this fixed release. Recheck them if input changes. Edit report.txt, sources.txt, template.html and figures.py before rebuilding. The build generates site.zip automatically. Edit library_site.py and site.css for navigation and search.
 
 ## Audit trail
 

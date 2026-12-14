@@ -29,7 +29,7 @@ def wrap(x,y,text,width,size,step):
     return y
 
 def save(pdf,number):
-    put(.075,.95,'SCIENCE IN SERVICE     /     WORKING PAPER     •     13 DEC 2026     /     1.0.0',8,TEAL,True)
+    put(.075,.95,'SCIENCE IN SERVICE     /     WORKING PAPER     •     14 DEC 2026     /     1.1.0',8,TEAL,True)
     put(.89,.95,f'{number:02}',9,TEAL,True)
     pdf.savefig(fig)
     plt.close(fig)
@@ -54,7 +54,7 @@ def publish(chapters,refs,rows,citation):
             if y>.94:
                 raise ValueError('Page too long')
             if j==1:
-                put(.075,.745,'ABOUT THIS REPORT',10,TEAL,True)
+                put(.075,.745,'ABOUT THIS REPORT    /    MOHAMMAD KIYANI',10,TEAL,True)
                 wrap(.075,.78,'A targeted review of GLP-1 medicines and an exploratory reanalysis of SELECT. Pages 2-5 cover the evidence and methods. Page 6 discusses Islamic guidance. Counts and sources follow on pages 7-8.',87,10,.02)
             save(pdf,j)
         sheet()
@@ -87,15 +87,15 @@ def publish(chapters,refs,rows,citation):
 
 def poster(rows):
     sheet(24,16)
-    put(.045,.05,'SCIENCE IN SERVICE     /     001                                        SELECT     •     AGGREGATE REANALYSIS                                        DEC 2026     /     v1.0.0',18,TEAL,True)
+    put(.045,.05,'SCIENCE IN SERVICE     /     Mohammad Kiyani                SELECT safety analysis    •    Reanalysis                                        DEC 2026     /     v1.1.0',18,TEAL,True)
     put(.045,.10,'Semaglutide and the decision to stop treatment',54,serif=True)
-    put(.046,.18,'How much of the difference in adverse-event discontinuation involved digestive events?',26)
+    put(.046,.18,'Digestive events accounted for most of the difference in adverse-event discontinuation.',26)
     def block(x,y,title,paragraph,width=36):
         put(x,y,title,23,TEAL,True)
         return wrap(x,y+.04,paragraph,width,19,.023)
-    block(.045,.27,'01   Population','SELECT assigned 17,604 adults aged 45 or older with cardiovascular disease, BMI of at least 27 and no diabetes to weekly semaglutide (target 2.4 mg) or placebo. Mean follow-up was 39.8 months.')
-    block(.045,.55,'02   Methods','Eight selected safety tests matched the published Fisher tests. We then split adverse-event stops by whether a digestive reason was recorded. We expected more than half the excess to involve digestive events.')
-    put(.305,.27,'03   Difference per 1,000 assigned',23,TEAL,True)
+    block(.045,.27,'Population','SELECT assigned 17,604 adults aged 45 or older with cardiovascular disease, BMI of at least 27 and no diabetes to weekly semaglutide (target 2.4 mg) or placebo. Mean follow-up was 39.8 months.')
+    block(.045,.55,'Methods','Eight selected safety tests matched the published Fisher tests. We then split adverse-event stops by whether a digestive reason was recorded. We expected more than half the excess to involve digestive events.')
+    put(.305,.27,'Difference per 1,000 assigned',23,TEAL,True)
     ax=fig.add_axes([.31,.325,.365,.305],facecolor='#eef3ef')
     ax.axvline(0,color='#889999',lw=1.6)
     for i,(idx,label) in enumerate([(0,'Major cardiovascular event'),(2,'Serious adverse event'),(3,'All adverse-event stops'),(4,'Stops with digestive event'),(-1,'Remaining stops')]):
@@ -111,8 +111,8 @@ def poster(rows):
     ax.tick_params(labelsize=15)
     ax.spines[:].set_visible(False)
     wrap(.31,.728,'Semaglutide minus placebo. Bars show 95% Newcombe intervals. Proportions ignore censoring. Outcomes can overlap.',57,17,.022)
-    block(.71,.27,'04   Interpretation','Digestive events accounted for 80.4 of the 84.4 extra stops per 1,000 (95.3% of the gap). The remainder was +4.0 per 1,000 (95% CI −3.3 to +11.2).',34)
-    block(.71,.52,'05   Limits','This post hoc partition cannot establish causes. Stopping a drug and having a cardiovascular event differ in severity. These estimates cannot be combined into a single benefit score.',34)
+    block(.71,.27,'Interpretation','Digestive events accounted for 80.4 of the 84.4 extra stops per 1,000 (95.3% of the gap). The remainder was +4.0 per 1,000 (95% CI −3.3 to +11.2).',34)
+    block(.71,.52,'Limits','This post hoc partition cannot establish causes. Stopping a drug and having a cardiovascular event differ in severity. These estimates cannot be combined into a single benefit score.',34)
     put(.045,.852,'SOURCES    Lincoff et al. NEJM 2023, Tables 2 and 4 • doi:10.1056/NEJMoa2307563     /     Newcombe, Stat Med 1998 • PMID 9595617',17,TEAL,True)
     put(.045,.899,'Independent working paper • AI-assisted • No external review • See manuscript for complete results and sources.',17)
     fig.savefig('poster.pdf')
