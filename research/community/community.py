@@ -117,15 +117,18 @@ def render():
     base=read('about')
     head=base.split('<main>')[0].replace(css,'')
     foot='</main>'+base.split('</main>')[1].replace('mohammad@kiyani.net',email)
-    about=f"""<h1>About Science in Service</h1><p>Our aim is to make health research useful in everyday conversations. A reader preparing for Ramadan should be able to bring better questions to a visit. A researcher should be able to trace the numbers on that same page to the original study.</p>
+    about=f"""<h1>About Science in Service</h1><p>Science in Service aims to make clinical research practical in everyday medical visits while keeping every estimate traceable to its primary source and Python code.</p>
+<h2>Why I started Science in Service</h2><p>This project grew out of two experiences that showed me how wide the gap can be between published medical evidence and the questions families actually carry into appointments. At home, my mother began asking me practical questions about her thyroid medication—why breakfast timing mattered, why certain supplements had to be spaced apart, and why she still needed the tablet when her blood test came back normal. Looking up the prescribing information and thyroid society guidance together led to the <a href="levothyroxine.html">levothyroxine guide</a>.</p>
+<p>My experience at a community health fair reinforced the same lesson on a larger scale. Seeing how many people had straightforward, urgent questions about diabetes screening, fasting during Ramadan, and newer weight or heart medicines made it clear that technical papers alone are not enough—communities need clear, culturally aware summaries they can bring straight to a clinician.</p>
 <h2>Three research pillars</h2>
 <div class="sheet"><h3>Clinical Evidence</h3><p>Compare benefits, harms and uncertainty in the same population. The <a href="glp1.html">GLP-1 review</a> examines why people stopped treatment alongside cardiovascular outcomes.</p></div>
 <div class="sheet"><h3>Community Health</h3><p>Start with decisions people face in their own setting. Our pilots explore <a href="ramadan.html">fasting during Ramadan</a> and <a href="south-asian.html">diabetes screening in South Asian communities</a>.</p></div>
 <div class="sheet"><h3>Knowledge Accessibility</h3><p>Translate estimates into everyday language. The <a href="south-asian-guide.html">screening guide</a> explains who a threshold might miss. The <a href="ramadan-guide.html">Ramadan worksheet</a> helps readers prepare for a clinical visit.</p></div>
 <h2>What each project owes its readers</h2><p>Each project pairs a research report with a public resource. Our standard is to reproduce a published result first, document the data and code, report inconclusive findings and explain what remains uncertain. A pilot uses selected studies. A completed review requires documented searching, screening and appraisal.</p>
-<h2 id="contact">Mohammad Kiyani</h2><p>Project lead · Independent educational work · <a href="https://www.linkedin.com/in/mohammadkiyani/">LinkedIn</a></p>
-<p>AI assisted with searching, extraction, drafting and code. The pilots and guides await independent verification and clinical review. No institutional endorsement is claimed. The guides are discussion drafts for review before distribution. Personal treatment decisions belong with a qualified clinician.</p>
-<p>For corrections, faculty mentorship or community partnerships, write to <a href="mailto:{email}">{email}</a>. Include the page, disputed passage and source. Please omit private medical information.</p>"""
+<h2 id="contact">Mohammad Kiyani</h2><p>Author and project lead · Independent student-led educational work · <a href="https://www.linkedin.com/in/mohammadkiyani/">LinkedIn</a> · <a href="{repo}">GitHub</a></p>
+<p><strong>Authorship and verification:</strong> Mohammad Kiyani designed the project scope, transcribed published aggregate counts from primary trials and cohort tables, ran the statistical replications and wrote the Python verification tests. AI tools assisted with literature query drafting, initial prose editing and static-site/build implementation, with all quantitative outputs verified directly against published tables and code checks.</p>
+<p><strong>Review status:</strong> The pilots, working paper and medication guides currently await independent clinical and epidemiological review. No institutional endorsement is claimed. The guides are discussion drafts for review before community distribution; personal treatment decisions belong with a qualified clinician.</p>
+<p>For corrections, clinical or faculty review, or community partnerships, write to <a href="mailto:{email}">{email}</a>. Include the page, disputed passage and source. Please omit private medical information.</p>"""
     save('about',head+css+'<main><div class="wrap inner">'+about+'</div>'+foot)
     entries=''
     records=[]
@@ -134,6 +137,7 @@ def render():
         kind=['Systematic review protocol and exploratory meta-analysis','Scoping review protocol and cohort reanalysis'][i]
         entries+=f'<div class="entry"><h3><a href="{s}.html">{title}</a></h3><p>{desc[i]}</p><a href="{s}-guide.html">Community guide · draft</a></div>'
         records.append([s+'.html',title,desc[i],kind+' Mohammad Kiyani '+['Ramadan fasting Islam diabetes glucose HbA1c hypoglycemia CGM sitagliptin','South Asian BMI waist heart diabetes screening CARRS Pakistan India'][i]])
+        records.append([s+'-guide.html',title+' · community guide',desc[i],'community guide worksheet clinic visit Mohammad Kiyani '+['Ramadan fasting suhoor iftar blood sugar mosque','South Asian BMI waist screening family discussion'][i]])
         refs='<ol>'+''.join(f'<li><a href="{u}">{t}</a></li>' for t,u in sources[i])+'</ol>'
         meta=f'<p>Science in Service · {kind} · Pilot v0.1.0 · 14 December 2026<br>Project lead · Mohammad Kiyani · Independent · AI-assisted · No external review</p>'
         cite=f'<p>Suggested citation · Science in Service. {title}. Independent pilot report v0.1.0. 2026 Dec 14. <a href="{repo}/blob/main/docs/{s}.html">Source record</a>.</p>'
@@ -145,7 +149,7 @@ def render():
 <h2>Data and reproducibility</h2><p><a href="{repo}">Public repository</a> · <a download href="community_analysis.py">Python analysis and tests</a> · <a download href="community.csv">Both datasets and results (CSV)</a></p>
 <p>Run <code>python3 community_analysis.py</code> with Python 3.9 or newer. Risk rows compare sitagliptin with sulfonylurea using reconstructed counts. Rate rows compare South Asian with US White cohorts using person-years. All intervals are approximate. Checks cover reported ratios, invalid inputs and a known pooling result.</p><h2>Sources</h2>{refs}{cite}"""
         note='<p><strong>Discussion draft · Clinical review pending.</strong> Use with a healthcare professional. This sheet cannot determine individual treatment or screening.</p>'
-        guide=note+guides[i]+f'<p>{summaries[i]}</p>'+refs+meta+f'<a href="{s}.html">Read the analysis</a>'
+        guide=f'<h1>{title}</h1>'+note+guides[i]+f'<p>{summaries[i]}</p>'+refs+meta+f'<a href="{s}.html">Read the analysis</a>'
         result=['Combined risk ratio 0.51 (95% CI 0.37–0.71)','Diabetes incidence below BMI 25'][i]
         poster=f"""<style>body{{max-width:1150px}}.panel{{display:grid;grid-template-columns:1fr 1fr;gap:4%}}@media screen and (max-width:650px){{.panel{{display:block}}}}@media print{{@page{{size:A3 landscape;margin:15mm}}body{{font-size:14pt;max-width:none;margin:0;padding:0}}}}</style>
 <h1>{title}</h1>{meta}<div class="panel"><div><h2>{sub[i]}</h2><p>{summaries[i]}</p>
@@ -155,22 +159,24 @@ def render():
         for ext,body in [('manuscript',report),('poster',poster),('guide',guide)]:
             file=s+'-'+ext
             body=re.sub(r'href="(?!https:)([^"]+)"',r'href="https://scienceinservice.com/\1"',body)
-            save(file,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · '+ext+'</title>'+style+css+'<body><main><div class="actions"><a href="https://scienceinservice.com/'+s+'.html">Project</a> · <button onclick="window.print()">Print or save PDF</button></div>'+body+'</main></body></html>')
+            save(file,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · '+ext+'</title>'+style+css+'</head><body><main><div class="actions"><a href="https://scienceinservice.com/'+s+'.html">Project</a> · <button onclick="window.print()">Print or save PDF</button></div>'+body+'</main></body></html>')
             links+=f'<p><a href="{file}.html">{ext.capitalize()}</a> · <a href="{file}.html" download>Download HTML</a></p>'
         save(s,head.replace('About |',title+' |').replace(' aria-current="page"','')+css+'<main><div class="wrap inner"><a href="research.html">Research library</a><div class="sheet">Pilot analysis · Review incomplete · Clinical review pending'+links+'</div>'+report+'</div>'+foot)
 
-    block='<!--pilots--><section class="wrap"><h2>Community health pilots</h2>'+entries+'</section><!--endpilots-->'
+    def block(wrap=False):
+        cls=' class="wrap"' if wrap else ''
+        return f'<!--pilots--><section{cls}><h2>Community health pilots</h2>'+entries+'</section><!--endpilots-->'
     for k in ['index','research','topics','methods','search']:
         page=re.sub('<!--pilots-->.*?<!--endpilots-->','',read(k),flags=re.S).replace('mohammad@kiyani.net',email)
         if k=='search':
             if '"ramadan.html"' not in page:
                 page=page.replace('const records=[','const records=['+json.dumps(records)[1:-1]+',')
         elif k=='index':
-            page=page.replace('<div class="pale">',block+'<div class="pale">').replace('Popular searches','Suggested searches')
+            page=page.replace('<div class="pale">',block(wrap=True)+'<div class="pale">').replace('Popular searches','Suggested searches')
         elif k=='research':
-            page=page.replace('<h2>Downloads</h2>','<h2>GLP-1 downloads</h2>').replace('</main>',block+'</main>')
+            page=page.replace('<h2>Downloads</h2>','<h2>GLP-1 downloads</h2>').replace('</div></main>',block()+'</div></main>')
         else:
-            page=page.replace('Choose a topic to open the relevant section of the GLP-1 review.','Explore clinical evidence and community health projects.').replace('</main>',block+'</main>')
+            page=page.replace('Choose a topic to open the relevant section of the GLP-1 review.','Explore clinical evidence and community health projects.').replace('</div></main>',block()+'</div></main>')
         save(k,page)
 
 if __name__=='__main__':

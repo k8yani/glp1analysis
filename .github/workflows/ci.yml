@@ -1,0 +1,44 @@
+name: Verify analysis and site build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run GLP-1 unit tests
+        run: python -m unittest research.glp1.test_analysis -v
+      - name: Validate community analysis
+        run: python research/community/community_analysis.py
+      - name: Rebuild static site (HTML) and check local links
+        run: |
+          python build.py --html-only
+          python -c "
+          from pathlib import Path
+          import re
+          docs = Path('docs')
+          files = {p.name for p in docs.iterdir()}
+          broken = []
+          for p in sorted(docs.glob('*.html')):
+              s = p.read_text(encoding='utf8')
+              if s.startswith('google-site-verification:'):
+                  continue
+              assert '<head>' in s and '</head>' in s, p.name
+              assert '<h1' in s, p.name
+              for href in re.findall(r'href=\"([^\"]+)\"', s):
+                  if href.startswith(('http://', 'https://', 'mailto:', '#', 'data:')):
+                      continue
+                  target = href.split('#')[0].split('?')[0]
+                  if target and target not in files:
+                      broken.append((p.name, href))
+          assert not broken, f'Broken local links: {broken}'
+          "

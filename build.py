@@ -59,7 +59,9 @@ def main():
     DOCS.mkdir(exist_ok=True)
     for script in (GLP/'analysis.py', COMMUNITY/'community_analysis.py'):
         subprocess.run([sys.executable, str(script)], check=True)
-    for src in (GLP/'select.csv', GLP/'results.csv', COMMUNITY/'community.csv', COMMUNITY/'community_analysis.py', ROOT/'website/site.css'):
+    static_assets = [GLP/'select.csv', GLP/'results.csv', COMMUNITY/'community.csv', COMMUNITY/'community_analysis.py']
+    static_assets.extend(ROOT/'website'/name for name in ('site.css', 'favicon.svg', 'favicon.png', 'og-default.png', 'og-glp1.png', 'og-ramadan.png', 'og-south-asian.png', 'og-levothyroxine.png'))
+    for src in static_assets:
         shutil.copyfile(src, DOCS/src.name)
     os.chdir(DOCS)
     article()
@@ -78,7 +80,7 @@ def main():
     # Deliberately include only published sources; local review drafts stay outside the archive.
     sources = [ROOT/f for f in ('build.py','requirements.txt','README.md','.gitignore','docs/CNAME','docs/.nojekyll','docs/README.md','guides/README.md','research/README.md','docs/manuscript.pdf','docs/poster.pdf')]
     for directory in (GLP, COMMUNITY, ROOT/'website', ROOT/'guides/levothyroxine'):
-        sources.extend(f for f in directory.iterdir() if f.suffix in ('.py','.txt','.csv','.html','.css','.md') and f.is_file())
+        sources.extend(f for f in directory.iterdir() if f.suffix in ('.py','.txt','.csv','.html','.css','.md','.svg','.png') and f.is_file())
     with zipfile.ZipFile(DOCS/'source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for f in sorted(sources):
             archive.write(f,f.relative_to(ROOT))
