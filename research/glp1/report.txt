@@ -1,0 +1,64 @@
+Cardiovascular outcomes in the SELECT trial
+A heart attack and a bout of nausea matter in different ways. Asking whether a drug is “safe” can hide both. In the SELECT trial, fewer people assigned semaglutide had a major cardiovascular event. More stopped the study drug after an adverse event. Both findings can be true for the same person. [1]
+Study population and design
+The SELECT trial randomized 17,604 people aged 45 or older with a body mass index of at least 27, established cardiovascular disease and no history of diabetes. Participants had previously had a heart attack or stroke, or had symptomatic peripheral artery disease. They received weekly injections of semaglutide (target 2.4 mg) or matching placebo alongside usual care. Both participants and investigators were blinded. Lower maintenance doses were allowed. [1]
+The main result
+Over 39.8 months of average follow-up, 569 of 8,803 people assigned semaglutide and 701 of 8,801 assigned placebo had a first event in the composite of cardiovascular death, nonfatal heart attack or nonfatal stroke. The published hazard ratio was 0.80 (95% CI 0.72 to 0.90, p < 0.001). That describes a 20% lower relative hazard over time. The observed proportions differed by about 1.5 percentage points. [1]
+Cardiovascular death alone did not meet the trial’s threshold (HR 0.85, 95% CI 0.71 to 1.01, p = 0.07). The planned testing sequence stopped there. A positive composite result does not establish a survival benefit for each component. [1]
+Applicability to other patients
+This trial cannot tell a young adult with no cardiovascular disease how much their risk would change. Only 27.7% of participants were women and 3.8% were Black. Novo Nordisk funded the study and co-designed it with the academic steering committee. These factors matter when judging applicability and independence. [1]
+
+Digestive events and treatment discontinuation
+Replication first
+We transcribed participant counts from Tables 2 and 4 of the SELECT trial. Our Python implementation reproduced all eight selected two-sided Fisher exact tests from Table 4 at the published precision. The 2025 SELECT safety analysis also identified digestive events as a major reason for stopping. It used the same trial, so it provides context rather than independent confirmation. [1][2]
+Exploratory question and hypothesis
+Among randomized participants, how much of the excess risk of permanently stopping the study drug after an adverse event involved a gastrointestinal (GI) event? Having seen the published results, we hypothesized that GI-associated stops would account for more than half the difference. This is a post hoc descriptive check. It was neither preregistered nor an independent discovery.
+A breakdown of the difference
+In the semaglutide group, 1,461 people stopped after an adverse event, including 880 with a GI reason. In the placebo group, the corresponding counts were 718 and 172. Subtracting within each group leaves 581 versus 546 people who stopped after an adverse event without a recorded GI reason. We count anyone with both kinds of reasons in the GI group. [1]
+Per 1,000 assigned, the excess was 84.4 overall, including 80.4 with a GI reason and 4.0 without one. Dividing the unrounded GI difference by the overall difference gives 95.3%. This exceeds the descriptive threshold. Only 880 of 1,461 (60.2%) of the people who stopped after an adverse event on semaglutide had a GI reason. The two percentages answer different questions.
+Uncertainty in the remaining difference
+The remaining difference has a 95% interval from 3.3 fewer to 11.2 more per 1,000. It is compatible with zero and modest differences in either direction. The 95.3% share is a point estimate from overlapping counts, with no interval calculated here. It cannot tell us how many people would continue if symptoms were treated.
+
+Patient responses to treatment
+What the medicine changes
+GLP-1 is a hormone involved in appetite and blood sugar regulation. Semaglutide activates its receptor. It reduces calorie intake, slows stomach emptying and, in a glucose-dependent way, increases insulin release and reduces glucagon. Different trials measure different consequences of these effects. [3]
+Weight and daily life
+In STEP 1, 1,961 adults with overweight plus a related condition or obesity, without diabetes, received lifestyle support and weekly semaglutide 2.4 mg or placebo. At 68 weeks mean weight changes were −14.9% and −2.4%. The model-estimated difference was −12.4 percentage points (95% CI −13.4 to −11.5). The study reports rounded estimates. [4]
+Among those with week 68 measurements, 86.4% versus 31.5% lost at least 5% of their weight. A different measure asked how weight affected physical tasks. On the IWQOL-Lite-CT physical function scale, 51.8% versus 28.3% met the threshold for meaningful improvement. Losing weight and finding it easier to do everyday tasks are distinct outcomes. [4][5]
+Blood sugar
+In SUSTAIN 1, a separate 30-week diabetes trial, weekly semaglutide 1 mg lowered HbA1c, a measure of average blood sugar, by 1.53 percentage points more than placebo (95% CI 1.25 to 1.81). That dose and population differ from the SELECT trial. [7]
+Other drugs
+In SCALE, participants on daily liraglutide 3 mg lost 8.4 kg on average versus 2.8 kg with placebo at 56 weeks. The analysis carried forward the last recorded weight for missing observations, which can miss later regain. [8]
+Tirzepatide activates both GIP and GLP-1 receptors. In SURMOUNT-5, 751 adults with obesity without type 2 diabetes were randomized to maximum tolerated weekly doses. At 72 weeks estimated mean weight change was −20.2% with tirzepatide versus −13.7% with semaglutide (p < 0.001). Participants knew their treatment. This direct comparison answers a weight question, not which drug better reduces cardiovascular events. [9][10]
+
+Side effects and treatment persistence
+Common symptoms
+The SELECT trial systematically collected serious events, events leading to stopping and selected events of interest. Mild symptoms could go unrecorded. For symptom frequency, the US Wegovy label provides a better denominator. In adult weight reduction trials of weekly 2.4 mg injections (2,116 treated and 1,261 placebo), nausea occurred in 44% versus 16%, diarrhea in 30% versus 16%, vomiting in 24% versus 6% and constipation in 24% versus 11%. People could have more than one symptom. [1][3]
+Serious events and uncommon risks
+In the SELECT safety analysis, fewer participants had any serious adverse event on semaglutide (33.4% versus 36.4%), largely reflecting cardiac events. Serious digestive events alone were similar (3.9% versus 3.7%). An event can disrupt daily life enough to stop treatment without meeting the trial’s definition of serious. [1][2]
+Gallbladder disorders were more frequent (2.8% versus 2.3%). The nominal p value of 0.045 warrants caution across many comparisons. A separate synthesis of 76 randomized trials also found increased gallbladder or biliary disease with GLP-1 agonists (risk ratio 1.37, 95% CI 1.23 to 1.52). That broader outcome differs from the SELECT trial’s. Only 41 confirmed acute pancreatitis cases occurred in the SELECT trial. A nonsignificant test cannot exclude uncommon harm. [1][12]
+When treatment ends
+In a 327-person STEP 1 extension, the former semaglutide group regained 11.6 percentage points of the 17.3% lost over the treatment period within a year of withdrawal. Structured lifestyle support also stopped. The selected subgroup and simultaneous changes limit causal interpretation. [6]
+A US observational cohort of 125,474 adults estimated one-year discontinuation at 64.8% without type 2 diabetes and 46.5% with it. These estimates cover multiple medicines and reasons for stopping. Records cannot establish that symptoms caused those differences. This outcome differs from the adverse-event stops in the SELECT safety analysis. [2][11]
+
+Clinical considerations and study limitations
+A safety conversation
+For Wegovy, the US label lists personal or family history of medullary thyroid carcinoma, multiple endocrine neoplasia type 2 and prior serious allergy to semaglutide or its ingredients as contraindications. The thyroid warning reflects tumors seen in rodents. Relevance to humans remains uncertain. The label advises against use in severe gastroparesis, a condition in which the stomach empties very slowly. [3]
+Discuss insulin or sulfonylureas because they can increase the risk of low blood sugar with semaglutide. Persistent vomiting or diarrhea can lead to dehydration and kidney injury. Seek urgent medical assessment for severe persistent abdominal pain, which can signal pancreatitis. Review pregnancy plans and upcoming procedures with the treating team. This summary is selective and cannot establish individual eligibility. [3]
+Methods and limits
+This is a targeted narrative review and secondary analysis of published group counts. We selected randomized comparisons for cardiovascular events, weight and diabetes, linked analyses of daily function and withdrawal, a cohort for persistence, a safety meta-analysis and prescribing information. We did not perform exhaustive screening, formal risk-of-bias grading or new pooling. Selective inclusion is possible.
+For each row we divided people with the outcome by all randomized in their arm. We subtracted placebo from semaglutide and scaled by 1,000. Pointwise 95% intervals combine independent Wilson scores by Newcombe’s method 10. Fisher tests sum fixed-margin tables no more probable than the observed one. Tests and intervals use different methods. There is no adjustment for multiple comparisons in our exploration. [13]
+The crude proportions ignore censoring and differences in exposure. Without event times we cannot reproduce the trial’s Cox model or sequential testing. Outcomes may overlap and have different importance. Subtracting extra stops from cardiovascular events avoided would give a misleading measure of overall benefit. [1]
+Future work
+Would structured symptom support improve long-term continuation in a randomized comparison? How do costs, baseline cardiovascular risk and patient priorities change the decision? Linked event times, reasons for stopping and repeated function surveys could address gaps that aggregate counts leave open.
+
+Islamic perspectives on GLP-1 medicines
+The specific ruling
+Mufti Abdurragmaan Khan and Shaykh Rafeeq Fakier state in Fatwa 015 (22 August 2026) that Ozempic is permissible for a legitimate health purpose when used safely under qualified medical supervision. They discuss purity, uncertainty about ingredients and the likelihood and severity of harm. They distinguish tolerable side effects from a substantial risk of harm. This is their ruling on Ozempic. It does not certify every formulation, supplier or purpose. [18]
+Treatment and trust
+Sahih al-Bukhari 5678 relates that Allah has provided treatment for disease. Sahih Muslim 2204 connects recovery to a remedy suited to the illness and Allah’s permission. These narrations support seeking treatment in general. Neither addresses GLP-1 drugs specifically. [14][15]
+Shaykh Abdul Aziz ibn Baz explains that taking practical steps to treat illness is compatible with tawakkul, or reliance on Allah. The International Islamic Fiqh Academy’s Resolution 67 explains how the ruling on treatment varies with need and risk. Treatment can become obligatory when omission threatens life or organ function, or discouraged if serious complications may outweigh the illness. These principles do not make a particular injection obligatory. [16][17]
+Applying those principles
+For someone managing diabetes or obesity, a useful starting point is to ask a clinician what benefit is realistic and what harms matter in their case. For appearance alone, the health-purpose condition in the cited ruling needs separate consideration. Bring the exact product, ingredients, reason for use and alternatives to a qualified scholar. This review does not establish a consensus or issue a personal fatwa.
+Injections during Ramadan
+Resolution 93 lists non-nutritive injections under the skin among procedures that do not invalidate a fast. Applying that category to a standard non-nutritive GLP-1 injection is an interpretation of a general rule. It does not cover swallowing a tablet. Whether fasting is medically safe is a separate question to discuss with a clinician, especially with other glucose-lowering medicines. [19][3]

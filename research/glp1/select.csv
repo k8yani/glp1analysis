@@ -1,0 +1,11 @@
+id,outcome,drug,placebo,table,p_published
+mace,Major cardiovascular event,569,701,2,
+death,Cardiovascular death,223,262,2,
+serious,Any serious adverse event,2941,3204,4,<0.001
+stop,Stopped after an adverse event,1461,718,4,<0.001
+gi,Stopped with a digestive event,880,172,4,<0.001
+sgi,Serious digestive event,342,323,4,0.48
+gall,Gallbladder disorder,246,203,4,0.04
+kidney,Acute kidney failure,171,200,4,0.13
+pan,Confirmed acute pancreatitis,17,24,4,0.28
+cancer,Malignant neoplasm,422,418,4,0.92

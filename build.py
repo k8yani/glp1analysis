@@ -1,13 +1,16 @@
 """Build an offline article, manuscript, poster and reproducibility archive."""
 from pathlib import Path
 import html, re, zipfile, json
-from analysis import calculate, ROOT
-import os
-os.chdir(ROOT)
+from research.glp1.analysis import calculate
+ROOT = Path(__file__).resolve().parent
+GLP = ROOT / "research/glp1"
+COMMUNITY = ROOT / "research/community"
+DOCS = ROOT / "docs"
+import os, shutil, argparse
 rows = calculate()
 read = lambda f: Path(f).read_text(encoding='utf8').strip()
-chapters = [s.splitlines() for s in read('report.txt').split('\n\n')]
-refs = [s.split('|') for s in read('sources.txt').splitlines()]
+chapters = [s.splitlines() for s in read(GLP/'report.txt').split('\n\n')]
+refs = [s.split('|') for s in read(GLP/'sources.txt').splitlines()]
 ids = ['trial','question','response','safety','methods','islam']
 labels = ['Trial','Analysis','Response','Safety','Methods','Islam']
 title = 'GLP-1 medicines: benefits, safety and treatment decisions'
@@ -42,30 +45,45 @@ def article():
         chart+=f"""<div class="point"><span>{r['outcome']}</span><div class="axis"><i style="left:{(r['lower']+50)/1.5}%;width:{(r['upper']-r['lower'])/1.5}%;color:{'#076b63' if r['per1000']<0 else '#b24927'}"><b style="left:{100*(r['per1000']-r['lower'])/(r['upper']-r['lower'])}%"></b></i></div><strong>{r['per1000']:+.1f}</strong></div>"""
     options=''.join(f'<option value="{i}">{r["outcome"]}</option>' for i,r in enumerate(rows))
     data={'nav':nav,'body':body,'sources':sources,'chart':chart,'options':options,'data':json.dumps(rows),'citation':citation,'title':title}
-    page=read('template.html')
+    page=read(ROOT/'website/template.html')
     for key,value in data.items():
         page=page.replace('@@'+key+'@@',value)
-    from library_site import render
+    from website.library_site import render
     render(page,chapters,refs,ids,nav)
 
-if __name__=='__main__':
-    import subprocess,sys
-    subprocess.run([sys.executable,'analysis.py'],check=True)
-    subprocess.run([sys.executable,"community_analysis.py"],check=True)
+def main():
+    import subprocess, sys
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--html-only', action='store_true', help='Retain existing PDFs, refresh analysis, HTML and download archives with the standard library.')
+    args = parser.parse_args()
+    DOCS.mkdir(exist_ok=True)
+    for script in (GLP/'analysis.py', COMMUNITY/'community_analysis.py'):
+        subprocess.run([sys.executable, str(script)], check=True)
+    for src in (GLP/'select.csv', GLP/'results.csv', COMMUNITY/'community.csv', COMMUNITY/'community_analysis.py', ROOT/'website/site.css'):
+        shutil.copyfile(src, DOCS/src.name)
+    os.chdir(DOCS)
     article()
-    import community
+    from research.community import community
     community.render()
-    import thyroid
+    from guides.levothyroxine import thyroid
     thyroid.render()
-    from figures import publish
-    publish(chapters,refs,rows,citation)
-    files='thyroid.py community.py community_analysis.py community.csv analysis.py test_analysis.py build.py figures.py requirements.txt README.md report.txt sources.txt select.csv results.csv template.html library_site.py site.css'.split()
-    with zipfile.ZipFile('source.zip','w',zipfile.ZIP_DEFLATED) as archive:
-        for f in files:
-            archive.write(f)
+    if not args.html_only:
+        from research.glp1.figures import publish
+        publish(chapters,refs,rows,citation)
+    for file in ('manuscript.pdf', 'poster.pdf'):
+        if not (DOCS/file).is_file():
+            raise FileNotFoundError(f'{file} missing; run the full build or restore the published PDF.')
+    # Deliberately include only published sources; local review drafts stay outside the archive.
+    sources = [ROOT/f for f in ('build.py','requirements.txt','README.md','.gitignore','docs/CNAME','docs/.nojekyll','docs/manuscript.pdf','docs/poster.pdf')]
+    for directory in (GLP, COMMUNITY, ROOT/'website', ROOT/'guides/levothyroxine'):
+        sources.extend(f for f in directory.iterdir() if f.suffix in ('.py','.txt','.csv','.html','.css','.md') and f.is_file())
+    with zipfile.ZipFile(DOCS/'source.zip','w',zipfile.ZIP_DEFLATED) as archive:
+        for f in sorted(sources):
+            archive.write(f,f.relative_to(ROOT))
+    with zipfile.ZipFile(DOCS/'site.zip','w',zipfile.ZIP_DEFLATED) as archive:
+        for f in sorted(DOCS.iterdir()):
+            if f.is_file() and f.name not in ('site.zip','CNAME','.nojekyll'):
+                archive.write(f,f.name)
 
-    with zipfile.ZipFile('site.zip','w',zipfile.ZIP_DEFLATED) as archive:
-        for f in sorted(Path('.').glob('*.html'))+list(map(Path,'community_analysis.py community.csv site.css manuscript.pdf poster.pdf select.csv results.csv source.zip'.split())):
-            if f.name!='template.html':
-                archive.write(f)
-
+if __name__=='__main__':
+    main()
