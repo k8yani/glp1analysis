@@ -67,6 +67,8 @@ def main():
     community.render()
     from guides.levothyroxine import thyroid
     thyroid.render()
+    from website import seo
+    seo.render(DOCS)
     if not args.html_only:
         from research.glp1.figures import publish
         publish(chapters,refs,rows,citation)
