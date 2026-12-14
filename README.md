@@ -1,4 +1,18 @@
-# Science in Service — GLP-1 medicines
+# Science in Service
+
+## Community Health · v0.1.0 · 14 December 2026
+
+Read ramadan.html and south-asian.html. Each includes a pilot report, proposed protocol, printable manuscript, poster and community discussion guide. AI assisted extraction, synthesis and implementation. No independent clinical review, duplicate screening or prospective registration. Do not distribute the guides as approved clinical materials.
+
+Run python3 community_analysis.py to validate inputs and regenerate community.csv, then python3 community.py to refresh the existing static pages. Python 3.9+, standard library. The full build below also runs these stages. Inputs are published summary statistics embedded in community_analysis.py. Risk counts are reconstructed, cohort person-years are transcribed. See each manuscript for provenance, exclusions and uncertainty.
+
+### Review priorities
+
+- Check the diary definitions, attrition and reconstructed counts against full reports. Have a second reviewer independently extract data before expanding the synthesis.
+- Check Table 3 against the cohort paper and assess overlap with the earlier CARRS publication. Review applicability with a cardiovascular epidemiologist.
+- Ask a diabetes clinician to review fasting language and a community partner to test comprehension. Record names only with consent, version reviewed, requested revisions and date. Do not claim review or reach without documentation.
+
+## GLP-1 medicines
 
 Independent working paper 001, version 1.1.0, 14 December 2026. AI-assisted, no external review. Author: Mohammad Kiyani. No institutional endorsement. See report.txt and sources.txt for context and primary citations.
 

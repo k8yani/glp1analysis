@@ -51,15 +51,19 @@ def article():
 if __name__=='__main__':
     import subprocess,sys
     subprocess.run([sys.executable,'analysis.py'],check=True)
+    subprocess.run([sys.executable,"community_analysis.py"],check=True)
     article()
+    import community
+    community.render()
     from figures import publish
     publish(chapters,refs,rows,citation)
-    files='analysis.py test_analysis.py build.py figures.py requirements.txt README.md report.txt sources.txt select.csv results.csv template.html library_site.py site.css'.split()
+    files='community.py community_analysis.py community.csv analysis.py test_analysis.py build.py figures.py requirements.txt README.md report.txt sources.txt select.csv results.csv template.html library_site.py site.css'.split()
     with zipfile.ZipFile('source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for f in files:
             archive.write(f)
 
     with zipfile.ZipFile('site.zip','w',zipfile.ZIP_DEFLATED) as archive:
-        for f in sorted(Path('.').glob('*.html'))+list(map(Path,'site.css manuscript.pdf poster.pdf select.csv results.csv source.zip'.split())):
+        for f in sorted(Path('.').glob('*.html'))+list(map(Path,'community_analysis.py community.csv site.css manuscript.pdf poster.pdf select.csv results.csv source.zip'.split())):
             if f.name!='template.html':
                 archive.write(f)
+

@@ -3,7 +3,7 @@ import json,html
 from pathlib import Path
 
 def render(article,chapters,refs,ids,nav):
-    contact='<a href="mailto:mohammad@kiyani.net">mohammad@kiyani.net</a> · <a href="https://www.linkedin.com/in/mohammadkiyani/">LinkedIn ↗</a>'
+    contact='<a href="mailto:admin@scienceinservice.com">admin@scienceinservice.com</a> · <a href="https://www.linkedin.com/in/mohammadkiyani/">LinkedIn ↗</a>'
     links={'index':'Home','research':'Research library','topics':'Health topics','methods':'Research methods','about':'About'}
     form='<form role="search" action="search.html"><input type="search" name="q" aria-label="Search Science in Service" placeholder="Search topics, studies, and authors"><button>Search</button></form>'
     def head(key):
