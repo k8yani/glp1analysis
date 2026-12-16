@@ -1,11 +1,12 @@
-"""SELECT reanalysis. Python 3.11+, standard library only. Counts are people."""
+"""SELECT reanalysis. Python 3.9+, standard library only. Counts are people."""
 import csv
 import math
 from pathlib import Path
 from statistics import NormalDist
 
 ROOT = Path(__file__).resolve().parent
-N, M = 8803, 8801  # Lincoff et al. Tables 2 and 4, randomized groups
+with (ROOT/'select.csv').open(encoding='utf8') as inputs:
+    (N, M), = {(int(r['n_drug']), int(r['n_placebo'])) for r in csv.DictReader(inputs)}
 Z = NormalDist().inv_cdf(.975)
 
 
@@ -40,6 +41,11 @@ def difference(a, b, n=N, m=M):
 def calculate():
     with (ROOT/'select.csv').open(encoding='utf8') as f:
         rows = list(csv.DictReader(f))
+    for row in rows:
+        if not (0 <= int(row['drug']) <= N and 0 <= int(row['placebo']) <= M):
+            raise ValueError('Count outside denominator')
+        for key in ('source_doi','notes'):
+            row.pop(key)
     by_id = {r['id']:r for r in rows}
     # Replicate the reported safety tests first. No Fisher test for time-to-event rows.
     for r in rows:

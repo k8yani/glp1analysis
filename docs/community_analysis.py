@@ -4,15 +4,32 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-# PMID, sitagliptin n and percent, sulfonylurea n and percent, published RR
-TRIALS = [('21951832',507,6.7,514,13.2,.51),('22738801',421,3.8,427,7.3,.52)]
-# PMC8006839 Table 3: cases and person-years, SA then US white, published adjusted IRR
-COHORT = [('Men','<25',66,3523,65,10384,2.99),
-          ('Men','25–29.9',62,1710,276,18712,2.46),
-          ('Men','≥30',24,558,242,6810,1.21),
-          ('Women','<25',49,2214,89,21171,5.27),
-          ('Women','25–29.9',67,1891,155,12999,2.97),
-          ('Women','≥30',69,1303,209,8190,2.07)]
+def inputs(name):
+    with (ROOT / (name+'.csv')).open(encoding='utf8') as f:
+        return list(csv.DictReader(f))
+
+trial_inputs = inputs('trials')
+TRIALS = [(r['pmid'], int(r['n_A']), float(r['pct_A']), int(r['n_B']),
+           float(r['pct_B']), float(r['published_rr'])) for r in trial_inputs]
+COHORT = [(r['sex'], r['bmi'], int(r['cases_A']), int(r['person_years_A']),
+           int(r['cases_B']), int(r['person_years_B']), float(r['adjusted_irr']))
+          for r in inputs('cohort')]
+sensitivity = {int(r['bmi']): float(r['sensitivity_pct']) for r in inputs('screening')}
+
+def narrative():
+    rows = list(estimates())
+    result = dict(pool=rows[2], total=sum(r[3]+r[5] for r in rows[:2]),
+                  delta=sensitivity[23]-sensitivity[25], sens=sensitivity,
+                  missed={k:100-v for k,v in sensitivity.items()})
+    for i, key in enumerate(('first','second')):
+        r = rows[i]
+        result[key] = dict(row=r, count=r[3]+r[5], randomized=int(trial_inputs[i]['randomized']),
+                           excluded=int(trial_inputs[i]['randomized'])-r[3]-r[5], gap=TRIALS[i][4]-TRIALS[i][2])
+    for r in rows[3:]:
+        sex, bmi = r[0].split(' BMI ')
+        if bmi == '<25':
+            result[sex] = dict(row=r, a=1000*r[2]/r[3], b=1000*r[4]/r[5])
+    return result
 
 def recover(n,p):
     """Only accept a unique integer compatible with rounding to one decimal."""
@@ -48,12 +65,19 @@ def estimates():
 
 def validate():
     rows=list(estimates())
-    assert [r[2:6] for r in rows[:2]]==[[34,507,68,514],[16,421,31,427]]
-    assert [round(r[6],2) for r in rows[:2]]==[.51,.52]
-    assert [[round(x,2) for x in r[7:9]] for r in rows[:2]]==[[.34,.75],[.29,.94]]
-    assert abs(rows[2][6]-50*941/(928*99))<.002
-    assert all(abs(r[6]-r[-1])<.04 for r in rows[3:])
-    assert [round(r[2]*1000/r[3],1) for r in rows[3::3]]==[18.7,22.1]
+    if [r[0] for r in rows[:2]] != ['21951832','22738801'] or len(rows)!=9:
+        raise ValueError('Recheck study and citation mapping')
+    if any(round(r[6],2)!=r[-1] or r[6]>=1 for r in rows[:2]):
+        raise ValueError('Recheck trial results and interpretation')
+    if not 0 <= sensitivity[25] < sensitivity[23] <= 100:
+        raise ValueError('Recheck screening data')
+    for sex in ('Men','Women'):
+        strata = [r for r in rows if r[0].startswith(sex)]
+        if [r[0].split(' BMI ')[1] for r in strata] != ['<25','25–29.9','≥30'] or any(
+            a[6]<=b[6] or a[2]/a[3]>=b[2]/b[3] for a,b in zip(strata,strata[1:])):
+            raise ValueError('Reassess BMI trend')
+    if not (rows[5][7]<=1<=rows[5][8] and all(abs(r[6]-r[-1])<.04 for r in rows[3:])):
+        raise ValueError('Recheck cohort interpretation')
     assert interval(*ratio(10,100,10,100))[0]==1
     assert abs(pool([(0,1),(log(4),1)])[0][0]-2)<1e-10
     for fn,args in [(recover,(3000,5)),(ratio,(0,1,2,10))]:

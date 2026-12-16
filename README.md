@@ -17,7 +17,7 @@ Edit sources, then rebuild; do not hand-edit generated files in docs/. Local rev
 
 Read [ramadan.html](docs/ramadan.html) and [south-asian.html](docs/south-asian.html). Each includes a pilot report, proposed protocol, printable manuscript, poster and community discussion guide. AI assisted extraction, synthesis and implementation. No independent clinical review, duplicate screening or prospective registration. Do not distribute the guides as approved clinical materials.
 
-Run `python3 research/community/community_analysis.py` to validate inputs and regenerate the pilot CSV, then `python3 build.py --html-only` to refresh published pages. Python 3.9+, standard library. The full build below also runs these stages. Inputs are published summary statistics embedded in community_analysis.py. Risk counts are reconstructed, cohort person-years are transcribed. See each manuscript for provenance, exclusions and uncertainty.
+Run `python3 research/community/community_analysis.py` to validate inputs and regenerate the pilot CSV, then `python3 build.py --html-only` to refresh published pages. Python 3.9+, standard library. The full build below also runs these stages. Inputs are trials.csv (PMIDs, diary denominators, percentages and reported ratios), cohort.csv (PMCID, table, cases, person-years and adjusted ratios) and screening.csv (PMCID, BMI cutoff and sensitivity). Source locations are transcribed from existing project references, pending independent verification. Risk counts are reconstructed, cohort person-years are transcribed. See each manuscript for provenance, exclusions and uncertainty.
 
 ### Review priorities
 
@@ -35,7 +35,7 @@ Open docs/index.html or extract docs/site.zip and open index.html. The library, 
 
 ## Reproduce
 
-Use a fresh environment with Python 3.14 (tested on Windows 3.14.6). From this directory run:
+For pinned scientific dependencies and PDF generation, use a fresh environment with Python 3.14 (tested on Windows 3.14.6). From this directory run:
 
     python -m venv .venv
     .venv/Scripts/python -m pip install -r requirements.txt
@@ -43,7 +43,7 @@ Use a fresh environment with Python 3.14 (tested on Windows 3.14.6). From this d
     .venv/Scripts/python -m unittest research.glp1.test_analysis -v
     .venv/Scripts/python build.py
 
-On Linux or macOS use .venv/bin/python. analysis.py needs only the standard library. build.py regenerates the website, PDFs, source.zip and results.csv. Packaging timestamps and PDF metadata may differ. Narrative numbers and poster prose were edited manually for this fixed release. Recheck them if input changes. Edit research/glp1/report.txt, research/glp1/sources.txt, website/template.html and research/glp1/figures.py before rebuilding. The build generates site.zip automatically. Edit website/library_site.py and website/site.css for navigation and search.
+On Linux or macOS use .venv/bin/python. analysis.py needs only the standard library. build.py regenerates the website, PDFs, source.zip and results.csv. Packaging timestamps and PDF metadata may differ. The report template and poster use metrics.py. Computed values are formatted at rendering time. Direct quotations of external study estimates, study descriptions and interpretations still require human source checks. A change to the GLP-1 data, calculation, narrative or PDF source requires a full build. The initial pdf-source.txt fingerprint corresponds to the retained December PDFs and unchanged rendered text. Never update the fingerprint by hand to skip the full build. Edit research/glp1/report.txt, research/glp1/sources.txt, website/template.html and research/glp1/figures.py before rebuilding. The build generates site.zip automatically. Edit website/library_site.py and website/site.css for navigation and search.
 
 For a standard-library-only rebuild that retains the existing PDFs, run `python3 build.py --html-only`. Use the full build if the manuscript or poster changes.
 
@@ -64,3 +64,13 @@ https://github.com/k8yani/scienceinservice
 ## Commit style
 
 Use brief, specific messages for each logical change (for example, `Update guides` or `Refine analysis`).
+
+## Community website
+
+The public question box is a preview. It does not submit forms or persist question text.
+Edit website/languages.csv (pipe-delimited UTF-8), community_site.py, community.js and community.css.
+The public interface and short topic summaries include English, Arabic, Urdu and Bengali.
+Long English text can use optional browser translation where available. Check translations with bilingual reviewers before distribution.
+Use Python 3.9–3.14 for the standard-library build and run
+`python3 -m unittest test_site community_portal.test_portal -v` from the full workspace.
+The public source archive intentionally omits the private portal. Run just test_site there.

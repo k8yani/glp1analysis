@@ -6,10 +6,14 @@ ROOT = Path(__file__).resolve().parent
 GLP = ROOT / "research/glp1"
 COMMUNITY = ROOT / "research/community"
 DOCS = ROOT / "docs"
-import os, shutil, argparse
+import os, shutil, argparse, hashlib
+from research.glp1.metrics import metrics
 rows = calculate()
+for r in rows:
+    r['drug'], r['placebo'] = int(r['drug']), int(r['placebo'])
 read = lambda f: Path(f).read_text(encoding='utf8').strip()
-chapters = [s.splitlines() for s in read(GLP/'report.txt').split('\n\n')]
+values = metrics(rows)
+chapters = [s.splitlines() for s in read(GLP/'report.txt').format_map(values).split('\n\n')]
 refs = [s.split('|') for s in read(GLP/'sources.txt').splitlines()]
 ids = ['trial','question','response','safety','methods','islam']
 labels = ['Trial','Analysis','Response','Safety','Methods','Islam']
@@ -23,7 +27,7 @@ def paragraphs(lines):
     return out
 
 def table():
-    t = '<div class="scroll" tabindex="0"><table><caption>SELECT trial · People with each outcome</caption><thead><tr><th>Outcome</th><th>Drug / 8,803</th><th>Placebo / 8,801</th><th>Difference per 1,000 (95% CI)</th><th>Fisher p</th></tr></thead><tbody>'
+    t = f'<div class="scroll" tabindex="0"><table><caption>SELECT trial · People with each outcome</caption><thead><tr><th>Outcome</th><th>Drug / {rows[0]["n_drug"]:,}</th><th>Placebo / {rows[0]["n_placebo"]:,}</th><th>Difference per 1,000 (95% CI)</th><th>Fisher p</th></tr></thead><tbody>'
     for r in rows:
         p = r['fisher_p']
         val = '—' if p=='' else ('&lt;0.001' if p<.001 else f'{p:.4f}')
@@ -51,15 +55,26 @@ def article():
     from website.library_site import render
     render(page,chapters,refs,ids,nav)
 
+def pdf_signature():
+    inputs = [GLP/name for name in ('analysis.py','metrics.py','report.txt','select.csv','sources.txt','figures.py')]
+    # Ignore platform-specific differences well below publication precision.
+    output = [{k:format(v,'.7g') if isinstance(v,float) else v for k,v in r.items()} for r in rows]
+    return hashlib.sha256(json.dumps([citation, chapters, output, [read(p) for p in inputs]],
+                                     sort_keys=True).encode()).hexdigest()
+
 def main():
     import subprocess, sys
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--html-only', action='store_true', help='Retain existing PDFs, refresh analysis, HTML and download archives with the standard library.')
     args = parser.parse_args()
+    stamp = GLP/'pdf-source.txt'
+    if args.html_only and (not stamp.exists() or read(stamp)!=pdf_signature()):
+        parser.error('PDF inputs changed. Run python3 build.py before using --html-only.')
     DOCS.mkdir(exist_ok=True)
     for script in (GLP/'analysis.py', COMMUNITY/'community_analysis.py'):
         subprocess.run([sys.executable, str(script)], check=True)
     static_assets = [GLP/'select.csv', GLP/'results.csv', COMMUNITY/'community.csv', COMMUNITY/'community_analysis.py']
+    static_assets.extend(COMMUNITY/name for name in ('trials.csv','screening.csv','cohort.csv'))
     static_assets.extend(ROOT/'website'/name for name in ('site.css', 'favicon.svg', 'favicon.png', 'og-default.png', 'og-glp1.png', 'og-ramadan.png', 'og-south-asian.png', 'og-levothyroxine.png'))
     for src in static_assets:
         shutil.copyfile(src, DOCS/src.name)
@@ -69,18 +84,20 @@ def main():
     community.render()
     from guides.levothyroxine import thyroid
     thyroid.render()
-    from website import seo
+    from website import community_site, seo
+    community_site.render()
     seo.render(DOCS)
     if not args.html_only:
         from research.glp1.figures import publish
         publish(chapters,refs,rows,citation)
+        stamp.write_text(pdf_signature()+"\n",encoding="utf8")
     for file in ('manuscript.pdf', 'poster.pdf'):
         if not (DOCS/file).is_file():
             raise FileNotFoundError(f'{file} missing; run the full build or restore the published PDF.')
     # Deliberately include only published sources; local review drafts stay outside the archive.
-    sources = [ROOT/f for f in ('build.py','requirements.txt','README.md','.gitignore','docs/CNAME','docs/.nojekyll','docs/README.md','guides/README.md','research/README.md','docs/manuscript.pdf','docs/poster.pdf')]
+    sources = [ROOT/f for f in ('build.py','test_site.py','requirements.txt','README.md','.gitignore','docs/CNAME','docs/.nojekyll','docs/README.md','guides/README.md','research/README.md','docs/manuscript.pdf','docs/poster.pdf')]
     for directory in (GLP, COMMUNITY, ROOT/'website', ROOT/'guides/levothyroxine'):
-        sources.extend(f for f in directory.iterdir() if f.suffix in ('.py','.txt','.csv','.html','.css','.md','.svg','.png') and f.is_file())
+        sources.extend(f for f in directory.iterdir() if f.suffix in ('.py','.txt','.csv','.html','.css','.js','.md','.svg','.png') and f.is_file())
     with zipfile.ZipFile(DOCS/'source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for f in sorted(sources):
             archive.write(f,f.relative_to(ROOT))

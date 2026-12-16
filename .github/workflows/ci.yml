@@ -6,6 +6,19 @@ on:
   pull_request:
 
 jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python build.py --html-only
+      - run: python -m unittest test_site community_portal.test_portal -v
+
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -17,6 +30,7 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run GLP-1 unit tests
         run: python -m unittest research.glp1.test_analysis -v
+      - run: python build.py
       - name: Validate community analysis
         run: python research/community/community_analysis.py
       - name: Rebuild static site (HTML) and check local links

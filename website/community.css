@@ -1,0 +1,31 @@
+.sis-tools,.languages,.paths,#language-note:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.sis-tools,#language-note{background:#edf5f6;justify-content:center;padding:.6rem 4%}
+.languages{background:#dce9ee;border-radius:1.6rem;padding:3px;gap:0;max-width:100%}
+.languages button,.sis-tools button,.paths button,.paths a,#language-note button{font:600 1rem/1.45 system-ui;cursor:pointer;min-height:44px;border:0;border-radius:8px;padding:.55em .9em;background:#00675f;color:white}
+.languages button,.sis-tools #large{background:transparent;color:#153954;border-radius:2rem;padding:.45em .7em}
+.languages button[aria-pressed=true],#large[aria-pressed=true]{background:white;color:#114961;box-shadow:0 1px 5px #15395440;text-decoration:underline;text-underline-offset:4px}
+.paths{margin:1rem auto}.paths a:last-child,#continue{background:#edf4f7;color:#143958}
+.sis-guides{padding:2rem 0 4rem}.sis-guides .tiles{gap:1.25rem;margin:1.25rem 0}
+.sis-guides article{border-top:4px solid #007c83;padding:.35rem 1.25rem;background:#f2f7fa}
+.review-note,#process{background:#fff4d9;color:#62450d;padding:.85rem 1rem;border-inline-start:5px solid #cb8e23;font-weight:bold;margin:1rem auto;max-width:1150px}
+#welcome{box-sizing:border-box;width:min(94%,620px);max-width:96vw;max-height:94vh;max-height:94dvh;background:white;color:#163954;border:0;border-top:6px solid #007c83;border-radius:14px;padding:clamp(16px,4vw,32px);font:1.07rem/1.5 system-ui;overflow:auto;overscroll-behavior:contain}
+#welcome::backdrop{background:#08283fc4}
+#welcome h2{font:700 clamp(1.6rem,4vw,2.1rem)/1.16 Georgia,serif;color:#143958;margin:1rem 0 .65rem}
+#welcome label{font:700 1.1rem system-ui;color:#143958;display:block}
+#general{width:100%;box-sizing:border-box;font:inherit;resize:vertical;border:1px solid #547686;border-radius:6px;padding:.5rem;margin-top:.45rem}
+#privacy{font-size:1rem;margin:.3rem 0}#welcome .paths:last-child{margin-bottom:0}
+body:has(dialog[open]){overflow:hidden}
+:focus-visible{outline:3px solid #ce7500;outline-offset:3px}
+body{overflow-wrap:anywhere}main,article,.wrap,.panel,section{min-width:0}
+html.large{font-size:130%}.large body,.large main p,.large li,.large small,.large .bar a,.large input,.large label,.large button,.large select,.large td,.large th{font-size:1rem!important;line-height:1.7}
+.large .tiles,.large .hero,.large #explore,.large .panel{display:block}
+html[lang=ur] body,html[lang=ur] button,html[lang=ur] #welcome{line-height:2}
+[dir=rtl] .axis,[dir=rtl] .point,[dir=rtl] #explore{direction:ltr}
+@media(max-width:640px){.languages{border-radius:14px;justify-content:center}.languages button{padding:.4em .55em}.bar .wrap{justify-content:center}.bar a{min-height:44px}.paths>*{flex:1 1 100%;text-align:center}.mast form,.banner form,main form{flex-wrap:wrap;gap:.3rem}input{flex-basis:9rem}main h1{font-size:2rem}main h2{font-size:1.5rem}main .panel,main .hero{display:block}.review-note{margin:.5rem 0}main .scroll{overflow:auto}}
+@media print{.sis-tools,.paths,.bar,.mast,.utility,.bottom,dialog,#language-note,.actions,.skip,form{display:none!important}body,main p,li,small{font-size:15pt!important;line-height:1.55!important;color:black!important}body{overflow:visible!important}h1,h2,h3{break-after:avoid}.review-note{border:2px solid black;color:black}.tiles,.hero,#explore{display:block!important}article,section{break-inside:auto}}
+
+html[lang=en] .local-summary{display:none}
+.local-summary{background:#eaf5f4;padding:1rem 1.5rem;max-width:900px;margin:1rem auto}
+.local-summary h2{margin-top:0}
+[hidden]{display:none!important}
+@media print{.local-summary{break-inside:avoid}}

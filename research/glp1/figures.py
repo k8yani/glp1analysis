@@ -35,6 +35,8 @@ def save(pdf,number):
     plt.close(fig)
 
 def publish(chapters,refs,rows,citation):
+    from .metrics import metrics
+    values = metrics(rows)
     with PdfPages('manuscript.pdf') as pdf:
         for j,lines in enumerate(chapters,1):
             sheet()
@@ -71,7 +73,7 @@ def publish(chapters,refs,rows,citation):
                       '—' if p=='' else ('<0.001' if p<.001 else f'{p:.4f}')]
             for x,val in zip([.075,.425,.511,.61,.837],vals):
                 put(x,y,val,8.4,TEAL if not i else INK,not i)
-        wrap(.075,.73,'Counts are people assigned to semaglutide (8,803) or placebo (8,801). Differences are semaglutide minus placebo. AE = adverse event. GI = gastrointestinal. The last row is derived from adverse-event stops minus digestive stops. Dashes indicate no Fisher test. Intervals are pointwise and ignore censoring. See pages 2 and 5 for assumptions.',90,10,.019)
+        wrap(.075,.73,'Counts are people assigned to semaglutide ({mace[n_drug]:,}) or placebo ({mace[n_placebo]:,}). Differences are semaglutide minus placebo. AE = adverse event. GI = gastrointestinal. The last row is derived from adverse-event stops minus digestive stops. Dashes indicate no Fisher test. Intervals are pointwise and ignore censoring. See pages 2 and 5 for assumptions.'.format_map(values),90,10,.019)
         wrap(.075,.845,'Data release 1.0.0 includes select.csv, results.csv, Python analysis and tests. Secondary analysis of public group data only. No individual patient records were obtained.',90,10,.019)
         save(pdf,7)
         sheet()
@@ -83,9 +85,9 @@ def publish(chapters,refs,rows,citation):
         wrap(.075,.78,citation,91,10,.018)
         wrap(.075,.851,'Independent project. No institutional affiliation claimed. AI-assisted writing and analysis, without external review. Educational use only. This report offers neither personal medical advice nor a fatwa.',93,9.5,.018)
         save(pdf,8)
-    poster(rows)
+    poster(rows, values)
 
-def poster(rows):
+def poster(rows, values):
     sheet(24,16)
     put(.045,.05,'SCIENCE IN SERVICE     /     Mohammad Kiyani                SELECT safety analysis    •    Reanalysis                                        DEC 2026     /     v1.1.0',18,TEAL,True)
     put(.045,.10,'Semaglutide and the decision to stop treatment',54,serif=True)
@@ -93,7 +95,7 @@ def poster(rows):
     def block(x,y,title,paragraph,width=36):
         put(x,y,title,23,TEAL,True)
         return wrap(x,y+.04,paragraph,width,19,.023)
-    block(.045,.27,'Population','SELECT assigned 17,604 adults aged 45 or older with cardiovascular disease, BMI of at least 27 and no diabetes to weekly semaglutide (target 2.4 mg) or placebo. Mean follow-up was 39.8 months.')
+    block(.045,.27,'Population','SELECT assigned {total:,} adults aged 45 or older with cardiovascular disease, BMI of at least 27 and no diabetes to weekly semaglutide (target 2.4 mg) or placebo. Mean follow-up was 39.8 months.'.format_map(values))
     block(.045,.55,'Methods','Eight selected safety tests matched the published Fisher tests. We then split adverse-event stops by whether a digestive reason was recorded. We expected more than half the excess to involve digestive events.')
     put(.305,.27,'Difference per 1,000 assigned',23,TEAL,True)
     ax=fig.add_axes([.31,.325,.365,.305],facecolor='#eef3ef')
@@ -111,7 +113,7 @@ def poster(rows):
     ax.tick_params(labelsize=15)
     ax.spines[:].set_visible(False)
     wrap(.31,.728,'Semaglutide minus placebo. Bars show 95% Newcombe intervals. Proportions ignore censoring. Outcomes can overlap.',57,17,.022)
-    block(.71,.27,'Interpretation','Digestive events accounted for 80.4 of the 84.4 extra stops per 1,000 (95.3% of the gap). The remainder was +4.0 per 1,000 (95% CI −3.3 to +11.2).',34)
+    block(.71,.27,'Interpretation','Digestive events accounted for {gi[per1000]:.1f} of the {stop[per1000]:.1f} extra stops per 1,000 ({share:.1f}% of the gap). The remainder was {remaining[per1000]:+.1f} per 1,000 (95% CI −{below:.1f} to {remaining[upper]:+.1f}).'.format_map(values),34)
     block(.71,.52,'Limits','This post hoc partition cannot establish causes. Stopping a drug and having a cardiovascular event differ in severity. These estimates cannot be combined into a single benefit score.',34)
     put(.045,.852,'SOURCES    Lincoff et al. NEJM 2023, Tables 2 and 4 • doi:10.1056/NEJMoa2307563     /     Newcombe, Stat Med 1998 • PMID 9595617',17,TEAL,True)
     put(.045,.899,'Independent working paper • AI-assisted • No external review • See manuscript for complete results and sources.',17)

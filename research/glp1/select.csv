@@ -1,11 +1,11 @@
-id,outcome,drug,placebo,table,p_published
-mace,Major cardiovascular event,569,701,2,
-death,Cardiovascular death,223,262,2,
-serious,Any serious adverse event,2941,3204,4,<0.001
-stop,Stopped after an adverse event,1461,718,4,<0.001
-gi,Stopped with a digestive event,880,172,4,<0.001
-sgi,Serious digestive event,342,323,4,0.48
-gall,Gallbladder disorder,246,203,4,0.04
-kidney,Acute kidney failure,171,200,4,0.13
-pan,Confirmed acute pancreatitis,17,24,4,0.28
-cancer,Malignant neoplasm,422,418,4,0.92
+id,outcome,drug,placebo,table,p_published,n_drug,n_placebo,source_doi,notes
+mace,Major cardiovascular event,569,701,2,,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+death,Cardiovascular death,223,262,2,,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+serious,Any serious adverse event,2941,3204,4,<0.001,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+stop,Stopped after an adverse event,1461,718,4,<0.001,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+gi,Stopped with a digestive event,880,172,4,<0.001,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+sgi,Serious digestive event,342,323,4,0.48,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+gall,Gallbladder disorder,246,203,4,0.04,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+kidney,Acute kidney failure,171,200,4,0.13,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+pan,Confirmed acute pancreatitis,17,24,4,0.28,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."
+cancer,Malignant neoplasm,422,418,4,0.92,8803,8801,10.1056/NEJMoa2307563,"Participants, randomized denominators. Table 2 time-to-event or Table 4 safety."

@@ -1,10 +1,16 @@
 """Run python -m unittest. SciPy provides an independent Fisher reference."""
 import unittest
-from scipy.stats import fisher_exact, binomtest
+try:
+    from scipy.stats import fisher_exact, binomtest
+except ModuleNotFoundError as exc:
+    if exc.name != 'scipy':
+        raise
+    fisher_exact = binomtest = None
 from research.glp1.analysis import N, M, calculate, fisher, wilson, difference
 
 
 class Checks(unittest.TestCase):
+    @unittest.skipIf(fisher_exact is None, "Requires SciPy")
     def test_exact(self):
         for row in calculate():
             a,b = int(row['drug']),int(row['placebo'])
@@ -14,6 +20,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(fisher(0,0,3,5),1)
         self.assertAlmostEqual(fisher(9,8,10,10),1)
 
+    @unittest.skipIf(binomtest is None, "Requires SciPy")
     def test_score(self):
         for a in (0,17,569,N):
             ref = binomtest(a,N).proportion_ci(method='wilson')

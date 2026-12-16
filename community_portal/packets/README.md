@@ -1,0 +1,1 @@
+Place approved, blank reviewer templates here as PDF or DOCX files. Use descriptive names and versions. Only verified reviewers and the editor can retrieve these through the local portal. Keep completed forms and private records out of this directory.

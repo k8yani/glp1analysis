@@ -1,0 +1,7 @@
+sex,bmi,cases_A,person_years_A,cases_B,person_years_B,adjusted_irr,source,source_table,notes
+Men,<25,66,3523,65,10384,2.99,PMC8006839,3,Incident diabetes. A South Asian B US White. IRR age adjusted.
+Men,25–29.9,62,1710,276,18712,2.46,PMC8006839,3,Incident diabetes. A South Asian B US White. IRR age adjusted.
+Men,≥30,24,558,242,6810,1.21,PMC8006839,3,Incident diabetes. A South Asian B US White. IRR age adjusted.
+Women,<25,49,2214,89,21171,5.27,PMC8006839,3,Incident diabetes. A South Asian B US White. IRR age adjusted.
+Women,25–29.9,67,1891,155,12999,2.97,PMC8006839,3,Incident diabetes. A South Asian B US White. IRR age adjusted.
+Women,≥30,69,1303,209,8190,2.07,PMC8006839,3,Incident diabetes. A South Asian B US White. IRR age adjusted.
